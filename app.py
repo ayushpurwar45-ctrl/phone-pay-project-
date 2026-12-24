@@ -5,7 +5,7 @@ import streamlit as st
 
 st.set_page_config(page_title="PhonePe Pulse | Data Explorer", page_icon="📱", layout="wide")
 
-DATA = os.path.join(os.path.dirname(__file__), "data")
+DATA = os.path.join(os.path.dirname(__file__), "Data")
 @st.cache_data
 def load(name):
     return pd.read_csv(os.path.join(DATA, name))
