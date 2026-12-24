@@ -5,10 +5,20 @@ import streamlit as st
 
 st.set_page_config(page_title="PhonePe Pulse | Data Explorer", page_icon="📱", layout="wide")
 
-DATA = os.path.join(os.path.dirname(__file__), "Data")
+
+import os
+import pandas as pd
+import streamlit as st
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
 @st.cache_data
 def load(name):
-    return pd.read_csv(os.path.join(DATA, name))
+    for root, dirs, files in os.walk(BASE_DIR):
+        if name in files:
+            return pd.read_csv(os.path.join(root, name))
+
+    raise FileNotFoundError(f"File not found: {name}")
 
 mt = load("map_transaction.csv")
 tt = load("top_transaction.csv")
